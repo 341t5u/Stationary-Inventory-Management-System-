@@ -21,6 +21,10 @@ func main() {
 	productHandler := &handlers.ProductHandler{
 		Store: appStore,
 	}
+//We create a new instance of the InventoryHandler struct and assign the appStore to its Store field. This allows the InventoryHandler to access the application's store for managing inventory adjustments.
+	inventoryHandler := &handlers.InventoryHandler{
+		Store: appStore,
+	}
 	//We create a new HTTP request multiplexer (ServeMux) using http.NewServeMux(). The ServeMux allows us to register multiple HTTP handlers for different routes.
 	mux := http.NewServeMux()
 //We register the HealthHandler function to handle requests to the "/health" endpoint. When a request is made to this endpoint, the HealthHandler will be invoked to respond with the health status of the API.
@@ -31,8 +35,8 @@ func main() {
 	mux.HandleFunc("GET /products/{id}", productHandler.GetProduct)
 	//We register the UpdateProduct method of the ProductHandler to handle PUT requests to the "/products/{id}" endpoint. This allows clients to update a specific product by its ID.
 	mux.HandleFunc("PUT /products/{id}", productHandler.UpdateProduct)
-
-	
+	mux.HandleFunc("POST /inventory/adjustments", inventoryHandler.AdjustStock)
+	mux.HandleFunc("GET /inventory/low-stock", inventoryHandler.LowStock)
 
 	//We print a message to the console indicating that the server is running and listening on http://localhost:8080. This is useful for developers to know where to access the API.
 	fmt.Println("Server running on http://localhost:8080")
@@ -41,11 +45,7 @@ func main() {
 
 	if err != nil{
 		log.Fatal(err)
+
 	}
+	
 }
-
-
-
-
-
-
