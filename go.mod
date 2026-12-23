@@ -1,0 +1,3 @@
+module stationery-inventory
+
+go 1.27.4
