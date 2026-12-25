@@ -25,6 +25,9 @@ func main() {
 	inventoryHandler := &handlers.InventoryHandler{
 		Store: appStore,
 	}
+	saleHandler := &handlers.SaleHandler{
+    Store: appStore,
+}
 	//We create a new HTTP request multiplexer (ServeMux) using http.NewServeMux(). The ServeMux allows us to register multiple HTTP handlers for different routes.
 	mux := http.NewServeMux()
 //We register the HealthHandler function to handle requests to the "/health" endpoint. When a request is made to this endpoint, the HealthHandler will be invoked to respond with the health status of the API.
@@ -37,6 +40,8 @@ func main() {
 	mux.HandleFunc("PUT /products/{id}", productHandler.UpdateProduct)
 	mux.HandleFunc("POST /inventory/adjustments", inventoryHandler.AdjustStock)
 	mux.HandleFunc("GET /inventory/low-stock", inventoryHandler.LowStock)
+	mux.HandleFunc("POST /sales",saleHandler.CreateSale,)
+
 
 	//We print a message to the console indicating that the server is running and listening on http://localhost:8080. This is useful for developers to know where to access the API.
 	fmt.Println("Server running on http://localhost:8080")
